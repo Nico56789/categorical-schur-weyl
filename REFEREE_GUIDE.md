@@ -64,13 +64,13 @@ $`\mathcal{B}=\mathcal{B}_m`$ the monoidal category of Soergel bimodules of the 
 $`S_m`$. Let $`\mathcal{V}_{m,n}`$ be the categorification of $`V^{\otimes m}`$ ($`V`$ the natural
 representation of $`\mathfrak{sl}_{n+1}`$) by singular Soergel bimodules, with the Khovanov–Lauda
 action of the 2-Kac–Moody algebra $`\mathcal{A}_{n+1}`$, and let
-$`\operatorname{End}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})`$ be the monoidal category of strongly
+$`\mathrm{End}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})`$ be the monoidal category of strongly
 equivariant endofunctors of $`\mathcal{V}_{m,n}`$ (the centralizer of the action).
 
 > **Theorem A.** For all $`m\geq 1`$ and $`n\geq 0`$, the functor
 >
 > ```math
-> F\colon \mathcal{B}\longrightarrow \operatorname{End}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})^{\mathrm{rev}},\qquad B\longmapsto -\otimes_R B,
+> F\colon \mathcal{B}\longrightarrow \mathrm{End}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})^{\mathrm{rev}},\qquad B\longmapsto -\otimes_R B,
 > ```
 >
 > is fully faithful and monoidal. If $`n\geq 1`$ and $`m\leq n+1`$, it is an equivalence of
@@ -95,18 +95,18 @@ is an equivalence *of monoidal categories* is
 
 **The objects in the statement.**
 
-| paper | Lean | definition |
-|---|---|---|
-| $`R`$, and the invariants $`R^J`$ for $`J\subseteq S`$ (graded, $`\deg x_i=2`$) | `RR k m`, `Rinv k m J` | [`Rinv`](CategoricalSchurWeyl/Soergel/Rings.lean#L173), [`RR`](CategoricalSchurWeyl/Soergel/Rings.lean#L334) |
-| graded bimodules, bimodule maps, $`\otimes`$ | the bicategory `GrAlg k`: objects are graded `k`-algebras, a 1-morphism `A ⟶ B` is a graded $`(A,B)`$-bimodule, `M ≫ N` is $`M\otimes_B N`$, 2-morphisms are bimodule maps (of all degrees) | [`GrAlg`](CategoricalSchurWeyl/Graded/Basic.lean#L42), [`GrBimod`](CategoricalSchurWeyl/Graded/Basic.lean#L66), [`instBicategory`](CategoricalSchurWeyl/Graded/Bicategory.lean#L382) |
-| Bott–Samelson bimodule $`R\otimes_{R^{s_1}}R\otimes\cdots\otimes_{R^{s_r}}R`$ | `classicalBSList k m [s_1, …, s_r]` | [`classicalBSList`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L408) |
-| **the category of Soergel bimodules $`\mathcal{B}_m`$**: graded direct summands of finite direct sums of shifts of Bott–Samelson bimodules, with bimodule maps of all degrees | `SoergelCat k m`, the full subcategory of $`(R,R)`$-bimodules with property `IsSoergel` | [`IsSoergel`](CategoricalSchurWeyl/Soergel/ClassicalSoergel.lean#L109), [`SoergelCat`](CategoricalSchurWeyl/Soergel/ClassicalSoergel.lean#L116) |
-| singular Soergel bimodules $`{}^J\mathcal{B}^K`$ (Section 3) | `SBim k m J K`, with property `IsSingSoergel` | [`IsSingSoergel`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L262), [`SBim`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L268) |
-| $`\mathcal{V}_{m,n}=\bigoplus_\mu {}^{L(\mu)}\mathcal{B}^{\varnothing}`$, $`\mu`$ running over the weak compositions of $`m`$ with $`n+1`$ parts | `Vcat k n m`: bimodules over $`(\prod_\mu R^{L(\mu)},R)`$ all of whose components are singular Soergel bimodules | [`AA`](CategoricalSchurWeyl/Soergel/Rings.lean#L400), [`PV`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L453), [`Vcat`](CategoricalSchurWeyl/Soergel/VmnFunctor.lean#L69); the decomposition is [`Main.section_5_1_vcatEquivPi`](CategoricalSchurWeyl/Main.lean#L224) |
-| the Khovanov–Lauda action: $`E_i`$, $`F_i`$, adjunctions, dots $`x_i`$, crossings $`\tau_{ij}`$ (Section 5.2) | `DKL k n m`, a `KMData` (the list of these data) on `Vcat k n m` | [`KMData`](CategoricalSchurWeyl/TwoRep/Data.lean#L59), [`Ebimod`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L439), [`Fbimod`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L446), [`τKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L595), [`DKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L603) |
-| **the centralizer $`\operatorname{End}_{\mathcal{A}_{n+1}}(\mathcal{V})`$**: strongly equivariant endofunctors $`(G,\zeta)`$ (Definition 4.3: isomorphisms $`\zeta_i\colon E_iG\cong GE_i`$ compatible with the adjunctions, dots and crossings) and strongly equivariant natural transformations (Definition 4.4) | `StrEquivEnd D` for a datum `D`; here `D = DKL k n m` | [`StrEquivEnd`](CategoricalSchurWeyl/TwoRep/Data.lean#L104) (objects), [`Hom`](CategoricalSchurWeyl/TwoRep/Data.lean#L151) (morphisms) |
-| its monoidal structure (Lemma 4.6), in the convention $`{}^{\mathrm{rev}}`$ | `G ⊗ H = G ⋙ H` (first `G`, then `H`) | [`instMonoidalCategory`](CategoricalSchurWeyl/TwoRep/Monoidal.lean#L252) |
-| **the functor $`F`$, $`B\mapsto -\otimes_R B`$** | `ΦOrd k n m` (source `SoergelCat k m`), `ΦKL k n m` (source $`{}^{\varnothing}\mathcal{B}^{\varnothing}`$) | [`ΦOrd`](CategoricalSchurWeyl/Soergel/ClassicalTheorems.lean#L107), [`ΦKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L606), [`Φ`](CategoricalSchurWeyl/Soergel/VmnFunctor.lean#L79) |
+| paper | Lean (the links lead to the definitions) |
+|---|---|
+| $`R`$, and the invariants $`R^J`$ for $`J\subseteq S`$ (graded, $`\deg x_i=2`$) | `RR k m`, `Rinv k m J`<br>[`Rinv`](CategoricalSchurWeyl/Soergel/Rings.lean#L173), [`RR`](CategoricalSchurWeyl/Soergel/Rings.lean#L334) |
+| graded bimodules, bimodule maps, $`\otimes`$ | the bicategory `GrAlg k`: objects are graded `k`-algebras, a 1-morphism `A ⟶ B` is a graded $`(A,B)`$-bimodule, `M ≫ N` is $`M\otimes_B N`$, 2-morphisms are bimodule maps (of all degrees)<br>[`GrAlg`](CategoricalSchurWeyl/Graded/Basic.lean#L42), [`GrBimod`](CategoricalSchurWeyl/Graded/Basic.lean#L66), [`instBicategory`](CategoricalSchurWeyl/Graded/Bicategory.lean#L382) |
+| Bott–Samelson bimodule $`R\otimes_{R^{s_1}}R\otimes\cdots\otimes_{R^{s_r}}R`$ | `classicalBSList k m [s_1, …, s_r]`<br>[`classicalBSList`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L408) |
+| **the category of Soergel bimodules $`\mathcal{B}_m`$**: graded direct summands of finite direct sums of shifts of Bott–Samelson bimodules, with bimodule maps of all degrees | `SoergelCat k m`, the full subcategory of $`(R,R)`$-bimodules with property `IsSoergel`<br>[`IsSoergel`](CategoricalSchurWeyl/Soergel/ClassicalSoergel.lean#L109), [`SoergelCat`](CategoricalSchurWeyl/Soergel/ClassicalSoergel.lean#L116) |
+| singular Soergel bimodules $`{}^J\mathcal{B}^K`$ (Section 3) | `SBim k m J K`, with property `IsSingSoergel`<br>[`IsSingSoergel`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L262), [`SBim`](CategoricalSchurWeyl/Soergel/BottSamelson.lean#L268) |
+| $`\mathcal{V}_{m,n}=\bigoplus_\mu {}^{L(\mu)}\mathcal{B}^{\varnothing}`$, $`\mu`$ running over the weak compositions of $`m`$ with $`n+1`$ parts | `Vcat k n m`: bimodules over $`(\prod_\mu R^{L(\mu)},R)`$ all of whose components are singular Soergel bimodules<br>[`AA`](CategoricalSchurWeyl/Soergel/Rings.lean#L400), [`PV`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L453), [`Vcat`](CategoricalSchurWeyl/Soergel/VmnFunctor.lean#L69); the decomposition is [`Main.section_5_1_vcatEquivPi`](CategoricalSchurWeyl/Main.lean#L224) |
+| the Khovanov–Lauda action: $`E_i`$, $`F_i`$, adjunctions, dots $`x_i`$, crossings $`\tau_{ij}`$ (Section 5.2) | `DKL k n m`, a `KMData` (the list of these data) on `Vcat k n m`<br>[`KMData`](CategoricalSchurWeyl/TwoRep/Data.lean#L59), [`Ebimod`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L439), [`Fbimod`](CategoricalSchurWeyl/Soergel/VmnObjects.lean#L446), [`τKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L595), [`DKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L603) |
+| **the centralizer $`\mathrm{End}_{\mathcal{A}_{n+1}}(\mathcal{V})`$**: strongly equivariant endofunctors $`(G,\zeta)`$ (Definition 4.3: isomorphisms $`\zeta_i\colon E_iG\cong GE_i`$ compatible with the adjunctions, dots and crossings) and strongly equivariant natural transformations (Definition 4.4) | `StrEquivEnd D` for a datum `D`; here `D = DKL k n m`<br>[`StrEquivEnd`](CategoricalSchurWeyl/TwoRep/Data.lean#L104) (objects), [`Hom`](CategoricalSchurWeyl/TwoRep/Data.lean#L151) (morphisms) |
+| its monoidal structure (Lemma 4.6), in the convention $`{}^{\mathrm{rev}}`$ | `G ⊗ H = G ⋙ H` (first `G`, then `H`)<br>[`instMonoidalCategory`](CategoricalSchurWeyl/TwoRep/Monoidal.lean#L252) |
+| **the functor $`F`$, $`B\mapsto -\otimes_R B`$** | `ΦOrd k n m` (source `SoergelCat k m`), `ΦKL k n m` (source $`{}^{\varnothing}\mathcal{B}^{\varnothing}`$)<br>[`ΦOrd`](CategoricalSchurWeyl/Soergel/ClassicalTheorems.lean#L107), [`ΦKL`](CategoricalSchurWeyl/Soergel/KLDatum.lean#L606), [`Φ`](CategoricalSchurWeyl/Soergel/VmnFunctor.lean#L79) |
 
 Three remarks that help in checking that these are the right objects.
 
@@ -143,7 +143,7 @@ statements that are formalized in an equivalent formulation rather than literall
 > faithful monoidal functor
 >
 > ```math
-> F\colon \mathcal{B}_m^{\mathrm{gr}}\longrightarrow \operatorname{End}^{\mathrm{gr}}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})^{\mathrm{rev}}
+> F\colon \mathcal{B}_m^{\mathrm{gr}}\longrightarrow \mathrm{End}^{\mathrm{gr}}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})^{\mathrm{rev}}
 > ```
 >
 > commuting with shifts. If $`n\geq 1`$ and $`m\leq n+1`$, it is an equivalence.
@@ -154,12 +154,12 @@ statements that are formalized in an equivalent formulation rather than literall
 [`Main.theorem_7_2_complete`](CategoricalSchurWeyl/Main.lean#L755)
 (the model $`{}^{\varnothing}\mathcal{B}^{\varnothing}`$, `k` an integral domain).
 
-| paper | Lean | definition |
-|---|---|---|
-| $`\mathcal{C}^{\mathrm{gr}}`$: the same objects, morphisms of degree $`0`$ | `Deg0 C` | [`Deg0`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L178) |
-| graded strongly equivariant functors (Definition 7.1) and $`\operatorname{End}^{\mathrm{gr}}_{\mathcal{A}}(\mathcal{V})`$ | `StrEquivEnd.IsGraded`, `EndGr D` | [`IsGraded`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L266), [`EndGr`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L511) |
-| the graded functor $`F`$ | `Φgr (τKL k n m)` | [`Φgr`](CategoricalSchurWeyl/Soergel/TheoremGradedMain.lean#L52) |
-| "commuting with shifts" | Mathlib's `Functor.CommShift ℤ`: natural isomorphisms $`F(B\{t\})\cong F(B)\{t\}`$ compatible with $`\{0\}`$ and $`\{a+b\}`$ | the last clauses of the statement |
+| paper | Lean (the links lead to the definitions) |
+|---|---|
+| $`\mathcal{C}^{\mathrm{gr}}`$: the same objects, morphisms of degree $`0`$ | `Deg0 C`<br>[`Deg0`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L178) |
+| graded strongly equivariant functors (Definition 7.1) and $`\mathrm{End}^{\mathrm{gr}}_{\mathcal{A}}(\mathcal{V})`$ | `StrEquivEnd.IsGraded`, `EndGr D`<br>[`IsGraded`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L266), [`EndGr`](CategoricalSchurWeyl/DoubleCentralizer/Graded.lean#L511) |
+| the graded functor $`F`$ | `Φgr (τKL k n m)`<br>[`Φgr`](CategoricalSchurWeyl/Soergel/TheoremGradedMain.lean#L52) |
+| "commuting with shifts" | Mathlib's `Functor.CommShift ℤ`: natural isomorphisms $`F(B\{t\})\cong F(B)\{t\}`$ compatible with $`\{0\}`$ and $`\{a+b\}`$<br>the last clauses of the statement |
 
 ## 5. Decategorification (Theorems 7.5 and 7.7) and the use of Abe's theorem
 
@@ -183,7 +183,7 @@ Formal statement: [`Main.theorem_7_5`](CategoricalSchurWeyl/Main.lean#L1045).
 > **Theorem 7.7.** Under the identification $`[\mathcal{B}_m]\cong H`$, the composite
 >
 > ```math
-> H^{\mathrm{op}}\xrightarrow{\ [F]\ }[\operatorname{End}^{\mathrm{gr}}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})]\xrightarrow{\ \alpha\ }\operatorname{End}_{\dot{U}_{\mathcal{A}}}(V_{\mathcal{A}}^{\otimes m})
+> H^{\mathrm{op}}\xrightarrow{\ [F]\ }[\mathrm{End}^{\mathrm{gr}}_{\mathcal{A}_{n+1}}(\mathcal{V}_{m,n})]\xrightarrow{\ \alpha\ }\mathrm{End}_{\dot{U}_{\mathcal{A}}}(V_{\mathcal{A}}^{\otimes m})
 > ```
 >
 > is the right action $`\rho`$ of the Hecke algebra on tensor space. If $`n\geq 1`$ and
@@ -200,14 +200,14 @@ Corollary 7.8 is [`Main.corollary_7_8_1`](CategoricalSchurWeyl/Main.lean#L1173),
 [`Main.corollary_7_8_2`](CategoricalSchurWeyl/Main.lean#L1185); these two do
 not use Abe's theorem.
 
-| paper | Lean | definition |
-|---|---|---|
-| the split Grothendieck group; $`[\mathcal{B}_m]`$, $`[{}^J\mathcal{B}^{\varnothing}]`$, $`[\mathcal{V}_{m,n}]`$ | `K0 C`; `KB k m`, `KSing k m J`, `KV k n m` | [`K0`](CategoricalSchurWeyl/Decat/K0.lean#L63), [`KB`](CategoricalSchurWeyl/Decat/Concrete.lean#L179), [`KSing`](CategoricalSchurWeyl/Decat/Concrete.lean#L185), [`KV`](CategoricalSchurWeyl/Decat/Concrete.lean#L214) |
-| the $`\mathcal{A}`$-module structure $`v[M]=[M\{1\}]`$ | | [`instModuleLaurent`](CategoricalSchurWeyl/Decat/Graded.lean#L353) |
-| $`H`$, $`H_s`$, $`\underline{H}_s=H_s+v`$, $`\underline{H}_J`$ | `HA m`, `Hecke.gen`, `Hecke.Hbar`, `SW.HJ` | [`Hecke`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L60), [`Hbar`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L108), [`HJ`](CategoricalSchurWeyl/SchurWeyl/Parabolic.lean#L212) |
-| $`V_{\mathcal{A}}^{\otimes m}`$, the action $`\rho`$ of $`H`$, and $`\operatorname{End}_{\dot{U}_{\mathcal{A}}}(V_{\mathcal{A}}^{\otimes m})`$ | `SW.Tensor`, `SW.rhoU`, `SW.udotCentralizer` (the endomorphisms commuting with the weight projections and all divided powers $`E_i^{(r)}`$, $`F_i^{(r)}`$) | [`Tensor`](CategoricalSchurWeyl/SchurWeyl/TensorSpace.lean#L48), [`rhoU`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L606), [`udotCentralizer`](CategoricalSchurWeyl/SchurWeyl/TensorSpace.lean#L1023) |
-| the properties of $`\Psi`$ in Theorem 7.5 | `IsPsi` | [`IsPsi`](CategoricalSchurWeyl/Decat/Thm74.lean#L207) |
-| $`[\operatorname{End}^{\mathrm{gr}}]`$ as an $`\mathcal{A}`$-algebra, $`[F]`$, $`\alpha`$ | `EndGrK`, `FH`, `alphaAlg` | [`EndGrK`](CategoricalSchurWeyl/Decat/Thm77.lean#L52), [`FH`](CategoricalSchurWeyl/Decat/Thm77.lean#L88), [`alphaAlg`](CategoricalSchurWeyl/Decat/Thm77.lean#L120) |
+| paper | Lean (the links lead to the definitions) |
+|---|---|
+| the split Grothendieck group; $`[\mathcal{B}_m]`$, $`[{}^J\mathcal{B}^{\varnothing}]`$, $`[\mathcal{V}_{m,n}]`$ | `K0 C`; `KB k m`, `KSing k m J`, `KV k n m`<br>[`K0`](CategoricalSchurWeyl/Decat/K0.lean#L63), [`KB`](CategoricalSchurWeyl/Decat/Concrete.lean#L179), [`KSing`](CategoricalSchurWeyl/Decat/Concrete.lean#L185), [`KV`](CategoricalSchurWeyl/Decat/Concrete.lean#L214) |
+| the $`\mathcal{A}`$-module structure $`v[M]=[M\{1\}]`$ | [`instModuleLaurent`](CategoricalSchurWeyl/Decat/Graded.lean#L353) |
+| $`H`$, $`H_s`$, $`\underline{H}_s=H_s+v`$, $`\underline{H}_J`$ | `HA m`, `Hecke.gen`, `Hecke.Hbar`, `SW.HJ`<br>[`Hecke`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L60), [`Hbar`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L108), [`HJ`](CategoricalSchurWeyl/SchurWeyl/Parabolic.lean#L212) |
+| $`V_{\mathcal{A}}^{\otimes m}`$, the action $`\rho`$ of $`H`$, and $`\mathrm{End}_{\dot{U}_{\mathcal{A}}}(V_{\mathcal{A}}^{\otimes m})`$ | `SW.Tensor`, `SW.rhoU`, `SW.udotCentralizer` (the endomorphisms commuting with the weight projections and all divided powers $`E_i^{(r)}`$, $`F_i^{(r)}`$)<br>[`Tensor`](CategoricalSchurWeyl/SchurWeyl/TensorSpace.lean#L48), [`rhoU`](CategoricalSchurWeyl/SchurWeyl/Hecke.lean#L606), [`udotCentralizer`](CategoricalSchurWeyl/SchurWeyl/TensorSpace.lean#L1023) |
+| the properties of $`\Psi`$ in Theorem 7.5 | `IsPsi`<br>[`IsPsi`](CategoricalSchurWeyl/Decat/Thm74.lean#L207) |
+| $`[\mathrm{End}^{\mathrm{gr}}]`$ as an $`\mathcal{A}`$-algebra, $`[F]`$, $`\alpha`$ | `EndGrK`, `FH`, `alphaAlg`<br>[`EndGrK`](CategoricalSchurWeyl/Decat/Thm77.lean#L52), [`FH`](CategoricalSchurWeyl/Decat/Thm77.lean#L88), [`alphaAlg`](CategoricalSchurWeyl/Decat/Thm77.lean#L120) |
 
 ### Where Abe's theorem is used
 
