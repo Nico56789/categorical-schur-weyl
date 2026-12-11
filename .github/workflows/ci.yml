@@ -1,0 +1,59 @@
+name: Verify
+
+# Builds the library from scratch and runs every check of scripts/verify.sh.
+# On a tag `v*`, a GitHub release is created for the tagged commit, but only after the
+# verification of that same commit has succeeded.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the toolchain of `lean-toolchain`, downloads the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      - name: Axioms, audit tests, links
+        run: scripts/verify.sh
+
+  release:
+    name: Release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release for the verified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Lean 4 formalization of J. C. Arias, N. Libedinsky, *A categorical Schur–Weyl duality*."
+            echo
+            echo "Commit \`${GITHUB_SHA}\`."
+            echo
+            echo "This release was created automatically after the library was built from scratch and all checks of \`scripts/verify.sh\` passed for this commit:"
+            echo "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            echo "Start with [REFEREE_GUIDE.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/REFEREE_GUIDE.md)."
+          } > notes.md
+          gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --notes-file notes.md

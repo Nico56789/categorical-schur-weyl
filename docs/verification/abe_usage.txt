@@ -1,0 +1,15 @@
+declarations of CatSW.Main whose statement mentions Abe's hypothesis:
+CatSW.Main.abeCatOrdinary_iff
+CatSW.Main.abeFullOrdinary_iff
+CatSW.Main.abeFull_iff_abeCat
+CatSW.Main.eq_factA
+CatSW.Main.lemma_7_4
+CatSW.Main.lemma_7_4_ordinaryHyp
+CatSW.Main.theorem_7_5
+CatSW.Main.theorem_7_5_ordinaryHyp
+CatSW.Main.theorem_7_7
+CatSW.Main.theorem_7_7_ordinaryHyp
+declarations of CatSW.Main that only abbreviate a form of the hypothesis:
+CatSW.Main.abeCat
+CatSW.Main.abeCatOrdinary
+CatSW.Main.abeFullOrdinary
